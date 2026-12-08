@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantCare AI - Smart Plant Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>PlantCare <strong>AI</strong></span>
+    </div>
+
+    <nav>
+        <a href="/" class="active">Home</a>
+        <a href="/about">About</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            🌱 AI POWERED PLANT HEALTH ANALYSIS
+        </div>
+
+        <h1>
+            Detect Plant Diseases
+            <br>
+            With <span>Artificial Intelligence</span>
+        </h1>
+
+        <p>
+            Keep your plants healthy with intelligent plant identification
+            and disease analysis. Upload a leaf image and discover
+            helpful care recommendations.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#uploadSection" class="hero-btn">
+                🌿 Start Detection →
+            </a>
+
+            <a href="/about" class="learn-btn">
+                Learn More →
+            </a>
+        </div>
+
+        <div class="hero-points">
+            <span>✓ Smart Plant Identification</span>
+            <span>✓ AI Disease Analysis</span>
+            <span>✓ Care Recommendations</span>
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="visual-circle"></div>
+
+        <div class="leaf-image">
+            🌿
+        </div>
+
+        <div class="floating-card scan-card">
+            <span>🔬</span>
+            <div>
+                <strong>AI Plant Scan</strong>
+                <small>Smart Analysis</small>
+            </div>
+        </div>
+
+        <div class="floating-card health-card">
+            <span>🛡️</span>
+            <div>
+                <strong>Plant Health</strong>
+                <small>Care & Protection</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN CONTAINER -->
+<main class="container">
+
+
+    <!-- UPLOAD SECTION -->
+    <section class="upload-card" id="uploadSection">
+
+        <div class="section-heading">
+
+            <span class="heading-icon">📤</span>
+
+            <h2>Upload Your Plant Image</h2>
+
+            <p>
+                Let our AI examine your plant and provide useful insights.
+            </p>
+
+        </div>
+
+
+        <input
+            type="file"
+            id="imageInput"
+            accept=".jpg,.jpeg,.png"
+            hidden
+        >
+
+
+        <div id="uploadArea" class="upload-area">
+
+            <div class="upload-icon">☁️</div>
+
+            <h3>Drag & Drop Your Image Here</h3>
+
+            <p>
+                or <span>browse files</span> from your device
+            </p>
+
+            <small>Supported formats: JPG, JPEG and PNG</small>
+
+        </div>
+
+
+        <img
+            id="preview"
+            class="preview"
+            alt="Plant preview"
+        >
+
+
+        <button id="removeButton" class="secondary-btn hidden">
+            ✕ Remove Image
+        </button>
+
+
+        <button id="predictButton" class="primary-btn" disabled>
+            🔍 Analyse Plant
+        </button>
+
+
+        <p id="loading" class="loading hidden">
+            🌱 AI is analysing your plant image...
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon green-icon">🌱</div>
+            <h3>Plant Identification</h3>
+            <p>Identify plants using image-based analysis.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon blue-icon">🔬</div>
+            <h3>Disease Analysis</h3>
+            <p>Analyze visible symptoms and possible diseases.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon green-icon">💡</div>
+            <h3>Treatment Guidance</h3>
+            <p>Explore helpful plant care recommendations.</p>
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+
+        <h2>How It Works</h2>
+
+        <p class="how-subtitle">
+            Three simple steps to understand your plant's health.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <span>01</span>
+                <div class="step-icon">📷</div>
+                <h3>Upload Image</h3>
+                <p>Choose a clear plant leaf image.</p>
+            </div>
+
+            <div class="step-arrow">→</div>
+
+            <div class="step">
+                <span>02</span>
+                <div class="step-icon">🤖</div>
+                <h3>AI Analysis</h3>
+                <p>AI analyzes plant and disease information.</p>
+            </div>
+
+            <div class="step-arrow">→</div>
+
+            <div class="step">
+                <span>03</span>
+                <div class="step-icon">✅</div>
+                <h3>Get Insights</h3>
+                <p>View results and helpful care guidance.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYSIS RESULT -->
+    <section id="resultSection" class="result-card hidden">
+
+        <div class="result-heading">
+            <span>📋</span>
+            <div>
+                <h2>Plant Analysis Report</h2>
+                <p>AI-generated plant health insights</p>
+            </div>
+        </div>
+
+
+        <div class="result-grid">
+
+            <div class="result-item">
+                <h3>🌿 Plant Name</h3>
+                <p id="plantName"></p>
+            </div>
+
+            <div class="result-item">
+                <h3>🔬 Scientific Name</h3>
+                <p id="scientificName"></p>
+            </div>
+
+            <div class="result-item">
+                <h3>🦠 Detected Disease</h3>
+                <p id="diseaseName"></p>
+            </div>
+
+            <div class="result-item">
+                <h3>📊 Diagnosis Status</h3>
+                <p id="diagnosisStatus"></p>
+            </div>
+
+            <div class="result-item">
+                <h3>🎯 Confidence Level</h3>
+                <p id="confidenceLevel"></p>
+            </div>
+
+            <div class="result-item">
+                <h3>⚠️ Severity</h3>
+                <p id="severity"></p>
+            </div>
+
+        </div>
+
+
+        <div class="result-item full-result">
+            <h3>📖 Disease Explanation</h3>
+            <p id="explanation"></p>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>🍃 Visible Symptoms</h3>
+            <ul id="symptoms"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>🔎 Possible Causes</h3>
+            <ul id="causes"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>💊 Treatment</h3>
+            <ul id="treatment"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>🌱 Organic Treatment</h3>
+            <ul id="organicTreatment"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>💉 Medicine Information</h3>
+            <ul id="medicine"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>🛡️ Prevention</h3>
+            <ul id="prevention"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>🌿 Recovery Tips</h3>
+            <ul id="recovery"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>🔍 Additional Observations</h3>
+            <ul id="observations"></ul>
+        </div>
+
+        <div class="result-item full-result">
+            <h3>👨‍🌾 Expert Advice</h3>
+            <p id="expertAdvice"></p>
+        </div>
+
+
+        <p class="disclaimer">
+            ⚠️ This AI-generated report is for educational purposes only.
+            It is not a confirmed agricultural diagnosis.
+            Consult an agricultural expert before applying pesticides
+            or other chemical treatments.
+        </p>
+
+    </section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            🌿 PlantCare <strong>AI</strong>
+        </div>
+
+        <p>Healthy Plants. A Greener Tomorrow.</p>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 PlantCare AI | AI-Based Plant Disease Detection System
+    </div>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

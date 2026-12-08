@@ -1,0 +1,11 @@
+Flask
+tensorflow
+numpy
+Pillow
+requests
+python-dotenv
+openai
+google-genai
+python-dotenv
+flask
+Pillow
